@@ -75,79 +75,136 @@
 #    print(" voce errou. a letra estava na posicao", posicao_correta)
 #
 #\n=== EXERCICIO 10  ===")
-#jogador1 = input("Quem sera o Jogador 1 (X)? ").strip()
-#if jogador1 == "":
-#    jogador1 = "Jogador 1"
+#j1 = input("nome do jogador X: ")
+#j2 = input("nome do jogador O: ")
 #
-#jogador2 = input("Quem sera o Jogador 2 (O)? ").strip()
-#if jogador2 == "":
-#    jogador2 = "Jogador 2"
+#if j1 == "":
+#    j1 = "jogador 1"
 #
-#tabuleiro = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]]
-#nome_atual = jogador1
-#simbolo_atual = "X"
-#jogadas = 0
-#jogo_em_andamento = True
+#if j2 == "":
+#    j2 = "jogador 2"
 #
-#while jogo_em_andamento and jogadas < 9:
-#    print("\nStatus do Tabuleiro:")
-#    print("Linha 1:", tabuleiro[0][0], "|", tabuleiro[0][1], "|", tabuleiro[0][2])
-#    print("Linha 2:", tabuleiro[1][0], "|", tabuleiro[1][1], "|", tabuleiro[1][2])
-#    print("Linha 3:", tabuleiro[2][0], "|", tabuleiro[2][1], "|", tabuleiro[2][2])
-#    
-#    print("\nVez de:", nome_atual, "(", simbolo_atual, ")")
-#    
-#    entrada_valida = False
-#    linha = 0
-#    coluna = 0
-#    
-#    while not entrada_valida:
-#        txt_linha = input("Escolha a linha (1, 2 ou 3): ")
-#        txt_coluna = input("Escolha a coluna (1, 2 ou 3): ")
-#        
-#        if txt_linha in ["1", "2", "3"] and txt_coluna in ["1", "2", "3"]:
-#            linha = int(txt_linha) - 1
-#            coluna = int(txt_coluna) - 1
-#            
-#            if tabuleiro[linha][coluna] == " ":
-#                entrada_valida = True
+#tab = [[" ", " ", " "],
+#       [" ", " ", " "],
+#       [" ", " ", " "]]
+#
+#vez = "X"
+#nome = j1
+#cont = 0
+#ganhou = False
+#
+#while cont < 9 and ganhou == False:
+#
+#    print("\n", tab[0][0], "|", tab[0][1], "|", tab[0][2])
+#    print("---+---+---")
+#    print("", tab[1][0], "|", tab[1][1], "|", #tab[1][2])
+#    print("---+---+---")
+#    print("", tab[2][0], "|", tab[2][1], "|", #tab[2][2])
+#
+#    print("\nvez de", nome)
+#
+#    l = int(input("Linha: ")) - 1
+#    c = int(input("Coluna: ")) - 1
+#
+#    if tab[l][c] == " ":
+#
+#        tab[l][c] = vez
+#       cont += 1
+#
+#        for i in range(3):
+#
+#            if tab[i][0] == vez and tab[i][1] #== vez and tab[i][2] == vez:
+#                ganhou = True
+#
+#            if tab[0][i] == vez and tab[1][i] #== vez and tab[2][i] == vez:
+#                ganhou = True
+#
+#        if tab[0][0] == vez and tab[1][1] == #vez and tab[2][2] == vez:
+#            ganhou = True
+#
+#        if tab[0][2] == vez and tab[1][1] == #vez and tab[2][0] == vez:
+#            ganhou = True
+#
+#        if ganhou:
+#            print("\n", nome, "ganhou")
+#
+#       else:
+#
+#            if vez == "X":
+#                vez = "O"
+#                nome = j2
 #            else:
-#                print("Atencao: Essa posicao ja foi ocupada. Escolha outra.")
-#        else:
-#            print("Entrada invalida. Escolha apenas numeros de 1 a 3.")
+#               vez = "X"
+#                nome = j1
 #
-#    tabuleiro[linha][coluna] = simbolo_atual
-#    jogadas += 1
-#    
-#    venceu = False
-#    for i in range(3):
-#        if tabuleiro[i][0] == simbolo_atual and tabuleiro[i][1] == simbolo_atual and tabuleiro[i][2] == simbolo_atual:
-#            venceu = True
-#        if tabuleiro[0][i] == simbolo_atual and tabuleiro[1][i] == simbolo_atual and tabuleiro[2][i] == simbolo_atual:
-#            venceu = True
-#    if tabuleiro[0][0] == simbolo_atual and tabuleiro[1][1] == simbolo_atual and tabuleiro[2][2] == simbolo_atual:
-#        venceu = True
-#    if tabuleiro[0][2] == simbolo_atual and tabuleiro[1][1] == simbolo_atual and tabuleiro[2][0] == simbolo_atual:
-#        venceu = True
-#        
-#    if venceu:
-#        print("\nTabuleiro Final:")
-#        print("Linha 1:", tabuleiro[0][0], "|", tabuleiro[0][1], "|", tabuleiro[0][2])
-#        print("Linha 2:", tabuleiro[1][0], "|", tabuleiro[1][1], "|", tabuleiro[1][2])
-#        print("Linha 3:", tabuleiro[2][0], "|", tabuleiro[2][1], "|", tabuleiro[2][2])
-#        print("\nParabens,", nome_atual, "! Voce venceu o jogo!")
-#        jogo_em_andamento = False
 #    else:
-#        if simbolo_atual == "X":
-#            simbolo_atual = "O"
-#            nome_atual = advertiser2
-#        else:
-#            simbolo_atual = "X"
-#            nome_atual = jogador1
+#        print("lugar ocupado")
 #
-#if jogadas == 9 and jogo_em_andamento:
-#    print("\nTabuleiro Final:")
-#    print("Linha 1:", tabuleiro[0][0], "|", tabuleiro[0][1], "|", tabuleiro[0][2])
-#    print("Linha 2:", tabuleiro[1][0], "|", tabuleiro[1][1], "|", tabuleiro[1][2])
-#    print("Linha 3:", tabuleiro[2][0], "|", tabuleiro[2][1], "|", tabuleiro[2][2])
-#    print("\nDeu velha!")
+#if ganhou == False:
+#j1 = input("Nome do jogador X: ")
+#j2 = input("Nome do jogador O: ")
+#
+#if j1 == "":
+#    j1 = "Jogador 1"
+#
+#if j2 == "":
+#    j2 = "Jogador 2"
+#
+#tab = [[" ", " ", " "],
+#       [" ", " ", " "],
+#       [" ", " ", " "]]
+#
+#vez = "X"
+#nome = j1
+#cont = 0
+#ganhou = False
+#
+#while cont < 9 and ganhou == False:
+#
+#    print("\n", tab[0][0], "|", tab[0][1], #"|", #tab[0][2])
+#    print("---+---+---")
+#    print("", tab[1][0], "|", tab[1][1], "|", #tab[1][2])
+#    print("---+---+---")
+#    print("", tab[2][0], "|", tab[2][1], "|", #tab[2][2])
+#
+#    print("\nvez de", nome)
+#
+#    l = int(input("Linha: ")) - 1
+#    c = int(input("Coluna: ")) - 1
+#
+#    if tab[l][c] == " ":
+#
+#        tab[l][c] = vez
+#        cont += 1
+#
+#        for i in range(3):
+#
+#            if tab[i][0] == vez and tab[i][1] #== vez and tab[i][2] == vez:
+#                ganhou = True
+#
+#            if tab[0][i] == vez and tab[1][i] #== vez and tab[2][i] == vez:
+#               ganhou = True
+#
+#        if tab[0][0] == vez and tab[1][1] == #vez and tab[2][2] == vez:
+#            ganhou = True
+#
+#        if tab[0][2] == vez and tab[1][1] == #vez and tab[2][0] == vez:
+#            ganhou = True
+#
+#        if ganhou:
+#            print("\n", nome, "ganhou")
+#
+#       else:
+#
+#            if vez == "X":
+#                vez = "O"
+#                nome = j2
+#            else:
+#               vez = "X"
+#               nome = j1
+#
+#    else:
+#        print("lugar ocupado")
+#
+#if ganhou == False:
+#    print("\ndeu velha")
